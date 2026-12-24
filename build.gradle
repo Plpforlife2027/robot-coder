@@ -1,0 +1,82 @@
+plugins {
+	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+repositories {
+	mavenCentral()
+}
+
+loom {
+	// Code that only the player's screen needs (client) stays apart from code a server also runs (main).
+	splitEnvironmentSourceSets()
+
+	mods {
+		"robot_coder" {
+			sourceSet sourceSets.main
+			sourceSet sourceSets.client
+		}
+	}
+}
+
+fabricApi {
+	// Tests that open the real game by themselves: gradlew runClientGameTest
+	configureTests {
+		createSourceSet = true
+		modId = "robot_coder_test"
+		enableGameTests = false
+		enableClientGameTests = true
+	}
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+}
+
+processResources {
+	def version = project.version
+	inputs.property "version", version
+
+	filesMatching("fabric.mod.json") {
+		expand "version": version
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 25
+	it.options.encoding = 'UTF-8'
+}
+
+java {
+	sourceCompatibility = JavaVersion.VERSION_25
+	targetCompatibility = JavaVersion.VERSION_25
+}
+
+// Tests of the robot language. They don't need Minecraft, so they take a moment instead of a minute.
+tasks.register('testLanguage', JavaExec) {
+	group = 'verification'
+	description = 'Tests the robot language without opening Minecraft.'
+	classpath = sourceSets.test.runtimeClasspath
+	mainClass = 'robotcoder.language.LanguageTest'
+}
+
+tasks.named('check') {
+	dependsOn 'testLanguage'
+}
+
+// Gradle's own "test" task looks for JUnit tests, and we don't have any: testLanguage does that job.
+tasks.named('test') {
+	enabled = false
+}
+
+// To run just one of the game tests: gradlew runClientGameTest -Ponly=ScreenTest
+def onlyTest = providers.gradleProperty('only').getOrElse('')
+tasks.named('processGametestResources') {
+	inputs.property 'only', onlyTest
+	if (onlyTest) {
+		filesMatching('fabric.mod.json') {
+			filter { line -> line.replaceAll(/("fabric-client-gametest": ).*/, '$1["robotcoder.test.' + onlyTest + '"]') }
+		}
+	}
+}

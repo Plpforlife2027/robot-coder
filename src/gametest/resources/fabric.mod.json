@@ -1,0 +1,11 @@
+{
+	"schemaVersion": 1,
+	"id": "robot_coder_test",
+	"version": "1.0.0",
+	"name": "Robot Coder tests",
+	"environment": "*",
+	"entrypoints": {
+		"fabric-client-gametest": ["robotcoder.test.HelloTest", "robotcoder.test.RobotTest", "robotcoder.test.ProgramTest", "robotcoder.test.ScreenTest", "robotcoder.test.LessonTest"]
+	},
+	"depends": { "robot_coder": "*" }
+}

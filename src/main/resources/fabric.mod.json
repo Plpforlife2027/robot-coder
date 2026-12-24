@@ -1,0 +1,19 @@
+{
+	"schemaVersion": 1,
+	"id": "robot_coder",
+	"version": "${version}",
+	"name": "Robot Coder",
+	"description": "Learn to code by programming a robot in Minecraft.",
+	"authors": ["Benny Lizardo"],
+	"environment": "*",
+	"entrypoints": {
+		"main": ["robotcoder.RobotCoder"],
+		"client": ["robotcoder.client.RobotCoderClient"]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4.1",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
