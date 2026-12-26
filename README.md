@@ -5,6 +5,8 @@
 A Minecraft mod, written in Java, for kids who have never coded. You write a short
 program, and a robot carries it out in your world.
 
+**[Download the mod](https://github.com/Plpforlife2027/robot-coder/releases/latest)** for Minecraft: Java Edition 26.4.1.
+
 ![Typing a program that builds a tower. The robot builds it, and the lesson is finished](docs/clip.gif)
 
 ## A language made for beginners
@@ -96,7 +98,10 @@ gradlew runClientGameTest -Ponly=LessonTest   just one of them
 
 ## Try it
 
-You need [Java 25](https://adoptium.net). This opens Minecraft 26.4.1 with the mod
+If you have Minecraft: Java Edition, [download the mod](https://github.com/Plpforlife2027/robot-coder/releases/latest). The steps to
+install it are on that page.
+
+Without Minecraft, you need [Java 25](https://adoptium.net) and this code. This opens Minecraft 26.4.1 with the mod
 in it, in a test mode that needs no account:
 
 ```
